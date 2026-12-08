@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=74.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -32,3 +32,6 @@ license = {file = "LICENSE"}
 [tool.setuptools]
 py-modules = ["crypt_r", "crypt"]
 package-dir = {"" = "src"}
+ext-modules = [
+    {name = "_crypt_r", sources = ["src/_crypt_r.c"], libraries = ["crypt"]}
+]
